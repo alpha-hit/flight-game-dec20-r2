@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glasswing Pollinator — Dawn Dust Run over the Bloom Valley</title>
+<meta name="description" content="Pilot the glasswing pollinator biplane at dawn: thread golden pollen rings, dust six giant blooms awake, dodge the bee guards, and land on the greenhouse runway.">
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: #1b1035;
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  }
+  #stage {
+    position: fixed; inset: 0; display: flex;
+    align-items: center; justify-content: center;
+    background: radial-gradient(120% 120% at 50% 0%, #3a1c5e 0%, #1b1035 70%);
+  }
+  #game-canvas {
+    display: block; width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    box-shadow: 0 24px 80px rgba(0,0,0,.65);
+    cursor: crosshair; touch-action: none; outline: none;
+  }
+  #fallback-note {
+    position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%);
+    color: #ffd9ec; font-size: 13px; letter-spacing: .04em; opacity: .75;
+    pointer-events: none; text-shadow: 0 1px 6px #000;
+  }
+</style>
+</head>
+<body>
+<main id="stage">
+  <canvas id="game-canvas" width="1280" height="720" tabindex="0"
+    aria-label="Glasswing Pollinator flight game. Arrow keys or WASD to fly, Shift for boost, Space to release pollen, C for camera, P to pause."></canvas>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
